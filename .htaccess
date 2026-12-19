@@ -1,0 +1,36 @@
+# Vasdaris.gr - server settings (Apache / LiteSpeed).
+# Every block is wrapped in <IfModule> so a missing module cannot break the site.
+# If the site ever shows a 500 error after uploading this file, delete it in FileZilla.
+
+# 1. Redirect plain http to https.
+# The server sits behind a proxy, so the check uses the X-Forwarded-Proto header.
+# If the header is missing nothing happens (no redirect loop is possible).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} =http
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# 2. Basic security headers.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# 3. Browser caching: long for images, fonts and PDFs; short for pages, CSS and JS
+# so that edits show up quickly (those files have no version number in their name).
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/html "access plus 10 minutes"
+</IfModule>

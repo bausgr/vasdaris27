@@ -17,7 +17,7 @@ The site was rebuilt from the approved "Warm Editorial" mockup (`mockups/v1-edit
 
 ## Architecture
 
-- `index.html` is the whole site as one page, `lang="el"`. Sections and ids, in order: hero, `#istoria` (timeline, stats, "why us", ICAP), `#tapitokatharistirio` (4 steps), `#prosfores` (3 offers), `#epidiorthwseis` (cards), `#epitopou`, `#gallery`, `#ektheseis` (with `#tsoxes` colour grid), `#epikoinonia` (form), supporters strip, footer. Nav and footer links are in-page anchors, all with matching ids.
+- `index.html` is the whole site as one page, `lang="el"`. Sections and ids, in order: hero, `#istoria` (timeline, stats, "why us", ICAP), `#tapitokatharistirio` (4 steps), `#prosfores` (3 offers), `#epidiorthwseis` (cards), `#epitopou`, `#gallery`, `#ektheseis` (with `#tsoxes` colour grid), `#epikoinonia` (form), footer. The ESPA and association banners sit in a row at the bottom of the hero (`.hero__support`). Nav and footer links are in-page anchors, all with matching ids.
 - CSS loads in this order:
   - `css/general.css`: design tokens (`:root` colours `--cream`, `--sand`, `--terra`, `--ink`, fonts Literata and Commissioner, radii), reset, type scale, `.container`, `.section*`, `.btn*`, `.link`, `.checklist`. Root font size stays 100%.
   - `css/style.css`: per-section styles, BEM-like names (`.hero__*`, `.timeline*`, `.step*`, `.offer*`, `.card*`, `.feature*`, `.gallery`, `.logos`, `.tsoxes`, `.form*`, `.footer*`).

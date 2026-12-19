@@ -28,7 +28,7 @@
   --shadow: 0 10px 30px rgba(43, 35, 32, 0.12);
   --maxw: 80rem;
   --gutter: 1.5rem;
-  --header-h: 6.5rem;
+  --header-h: 8.5rem;
 }
 
 *,
@@ -213,6 +213,18 @@ em {
 .btn:hover {
   background: var(--ink);
   border-color: var(--ink);
+}
+
+/* outline: the opposite of the filled .btn (cream background, terracotta text and border) */
+.btn--outline {
+  background: var(--cream);
+  color: var(--terra);
+}
+
+.btn--outline:hover {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: var(--cream);
 }
 
 .btn--small {

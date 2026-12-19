@@ -14,7 +14,7 @@
 /* ---------- 64em (1024px): tablet, mobile menu ---------- */
 @media (max-width: 64em) {
   :root {
-    --header-h: 5.5rem;
+    --header-h: 7.5rem;
   }
 
   .nav-toggle {
@@ -127,11 +127,24 @@
   }
 
   .header__logo {
-    width: 5.5rem;
+    width: 8rem;
   }
 
   .header.is-scrolled .header__logo {
-    width: 4rem;
+    width: 6rem;
+  }
+
+  .tsoxes span {
+    min-height: 5.5rem; /* three lines on narrow swatches */
+  }
+
+  .contact__label {
+    display: block;
+    min-width: 0;
+  }
+
+  .hero__banners img {
+    height: 2.25rem;
   }
 
   .hero__img {

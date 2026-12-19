@@ -138,6 +138,10 @@
     min-height: 5.5rem; /* three lines on narrow swatches */
   }
 
+  .contact {
+    padding: 1.5rem;
+  }
+
   .contact__label {
     display: block;
     min-width: 0;

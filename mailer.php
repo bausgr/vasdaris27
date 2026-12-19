@@ -1,14 +1,47 @@
 <?php
-// Written to run on PHP 5.6 and newer (no typed parameters, no ?? operator, no arrow functions).
+// Written to run on PHP 5.2 and newer: no closures, no short array syntax, no top-level const,
+// no http_response_code() and no JSON_UNESCAPED_UNICODE (the live host runs PHP 5.2.17).
 header('Content-Type: application/json; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
 
-const MAX_PER_HOUR = 5; // messages allowed per visitor IP per hour
+define('MAX_PER_HOUR', 5); // messages allowed per visitor IP per hour
 
 function respond($status, $message) {
-    http_response_code($status);
-    echo json_encode(['message' => $message], JSON_UNESCAPED_UNICODE);
+    $reasons = array(
+        200 => 'OK', 400 => 'Bad Request', 403 => 'Forbidden', 405 => 'Method Not Allowed',
+        429 => 'Too Many Requests', 500 => 'Internal Server Error',
+    );
+    header('HTTP/1.1 ' . $status . ' ' . $reasons[$status], true, $status);
+    // Hand-built JSON keeps the Greek text readable on old PHP versions.
+    $escaped = str_replace(
+        array('\\', '"', "\n", "\r"),
+        array('\\\\', '\\"', '\\n', '\\r'),
+        $message
+    );
+    echo '{"message":"' . $escaped . '"}';
     exit;
+}
+
+// Encode a UTF-8 subject as RFC 2047 base64 words (each line stays under 76 characters).
+// Built by hand so it does not depend on the server's mbstring internal encoding.
+function mime_subject($text) {
+    $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY);
+    if ($chars === false) {
+        $chars = array($text);
+    }
+    $words = array();
+    $chunk = '';
+    foreach ($chars as $ch) {
+        if (strlen($chunk) + strlen($ch) > 42) { // 42 bytes -> 56 base64 chars + 12 = 68
+            $words[] = '=?UTF-8?B?' . base64_encode($chunk) . '?=';
+            $chunk = '';
+        }
+        $chunk .= $ch;
+    }
+    if ($chunk !== '') {
+        $words[] = '=?UTF-8?B?' . base64_encode($chunk) . '?=';
+    }
+    return implode("\r\n ", $words);
 }
 
 // Length helper that still works if the mbstring extension is missing.
@@ -64,7 +97,7 @@ if (
 $ip       = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
 $rateFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'vasdaris_rate_' . hash('sha256', $ip) . '.json';
 $now      = time();
-$hits     = [];
+$hits     = array();
 if (is_readable($rateFile)) {
     $stored = json_decode((string) file_get_contents($rateFile), true);
     if (is_array($stored)) {
@@ -81,22 +114,20 @@ if (count($hits) >= MAX_PER_HOUR) {
 }
 
 $recipient = 'info@vasdaris.gr';
-$subject   = function_exists('mb_encode_mimeheader')
-    ? mb_encode_mimeheader("Νέο μήνυμα από τον/την $name", 'UTF-8')
-    : '=?UTF-8?B?' . base64_encode("Νέο μήνυμα από τον/την $name") . '?=';
+$subject   = mime_subject("Νέο μήνυμα από τον/την $name");
 
 $email_content  = "Όνομα: $name\n";
 $email_content .= "Email: $email\n\n";
 $email_content .= "Κείμενο:\n$body\n";
 
 // Fixed From on the site's own domain; the visitor's address goes in Reply-To only.
-$email_headers = implode("\r\n", [
+$email_headers = implode("\r\n", array(
     'From: Vasdaris.gr <noreply@vasdaris.gr>',
     'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
-]);
+));
 
 if (!mail($recipient, $subject, $email_content, $email_headers)) {
     respond(500, 'Το μήνυμα δεν μπόρεσε να σταλεί. Παρακαλούμε δοκιμάστε ξανά ή τηλεφωνήστε μας.');

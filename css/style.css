@@ -532,6 +532,12 @@
 /* ================= CONTACT ================= */
 
 .contact {
+  padding: 3rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #f3eadc, var(--sand));
+  box-shadow:
+    0 0 0 1px rgba(43, 35, 32, 0.05),
+    0 0 2.5rem rgba(43, 35, 32, 0.2);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3rem;
@@ -645,9 +651,13 @@
   gap: 2.5rem;
 }
 
+.footer__brand {
+  text-align: center;
+}
+
 .footer__brand img {
   width: 7rem;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
   padding: 0.5rem;
   border-radius: 0.75rem;
   background: var(--cream);

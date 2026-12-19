@@ -1,0 +1,18 @@
+# dependencies and build output
+node_modules/
+dist/
+.nuxt/
+.output/
+.vercel/
+
+# environment files (keep the example)
+.env*
+!.env.example
+
+# tool leftovers
+.playwright-mcp/
+
+# local-only folders (kept on this PC, not published)
+_old-site/
+mockups/
+img/_unused/

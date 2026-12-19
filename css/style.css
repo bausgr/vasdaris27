@@ -1,0 +1,652 @@
+/* STYLE — per-section styles. Responsive overrides live in queries.css */
+
+/* ================= HEADER ================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  transition: box-shadow 0.2s;
+}
+
+.header.is-scrolled {
+  box-shadow: 0 2px 16px rgba(43, 35, 32, 0.12);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.6rem;
+}
+
+.header__logo {
+  display: block;
+  flex: none;
+  width: 7rem;
+  transition: width 0.2s;
+}
+
+.header.is-scrolled .header__logo {
+  width: 4.75rem;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.9375rem;
+}
+
+.nav__link {
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  color: var(--terra);
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(43, 35, 32, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: 1.5rem 5rem;
+}
+
+.hero__text h1 {
+  margin-bottom: 1.5rem;
+}
+
+.hero__lead {
+  max-width: 28rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.hero__media {
+  position: relative;
+}
+
+.hero__img {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12rem 12rem 1rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.hero__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+
+.hero__badge {
+  position: absolute;
+  left: 1rem;
+  bottom: -1.5rem;
+  max-width: 15rem;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.hero__badge-year {
+  color: var(--terra);
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ================= ISTORIA ================= */
+
+.istoria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.timeline {
+  display: grid;
+  gap: 1.5rem;
+  border-left: 2px solid var(--terra);
+  padding-left: 1.75rem;
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem - 7px);
+  top: 0.65rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--terra);
+}
+
+.timeline__year {
+  color: var(--terra);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.stat {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--cream);
+}
+
+.stat__value {
+  color: var(--terra);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat p:last-child {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.why {
+  margin-top: 1rem;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--cream);
+}
+
+.why h3 {
+  margin-bottom: 1.25rem;
+}
+
+.icap {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+
+.icap__img {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.icap__text h3 {
+  margin-bottom: 1rem;
+}
+
+.icap__text p + p {
+  margin-top: 0.85rem;
+}
+
+/* ================= TAPITOKATHARISTIRIO (steps) ================= */
+
+.steps {
+  display: grid;
+  gap: 4rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.step:nth-child(even) .step__img {
+  order: 2;
+}
+
+.step__img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.step__num {
+  color: rgba(164, 71, 43, 0.4);
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.step__text h3 {
+  margin-block: 0.25rem 0.75rem;
+}
+
+/* ================= PROSFORES ================= */
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.offer--featured {
+  box-shadow: 0 0 0 4px var(--sand);
+}
+
+.offer__price {
+  color: var(--terra);
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.offer h3 {
+  margin-top: 0.5rem;
+}
+
+.offer .checklist {
+  margin-top: auto;
+}
+
+.offer__text {
+  margin-block: 0.5rem 1.5rem;
+  color: var(--ink-soft);
+}
+
+/* ================= EPIDIORTHWSEIS (cards) ================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 2px 14px rgba(43, 35, 32, 0.08);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 1.5rem;
+}
+
+.card__body h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+}
+
+.card__body p {
+  color: var(--ink-soft);
+  font-size: 0.9875rem;
+}
+
+.card--cta {
+  display: grid;
+  align-content: center;
+  background: var(--terra);
+  color: var(--cream);
+}
+
+.card--cta .card__body p {
+  margin-bottom: 1.5rem;
+  color: var(--sand);
+}
+
+.card--cta :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* ================= EPITOPOU ================= */
+
+.feature {
+  display: grid;
+  grid-template-columns: 22rem 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.feature + .feature {
+  margin-top: 4rem;
+}
+
+.feature--reverse {
+  grid-template-columns: 1fr 22rem;
+}
+
+.feature--reverse .feature__img {
+  order: 2;
+}
+
+.feature__img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+.feature__text h3 {
+  margin-bottom: 1rem;
+}
+
+.feature__text p + p {
+  margin-top: 0.85rem;
+}
+
+/* ================= GALLERY ================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* ================= EKTHESEIS + TSOXES ================= */
+
+.ektheseis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.ektheseis p + p {
+  margin-top: 0.85rem;
+}
+
+.ektheseis .link {
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.logos li {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.75rem;
+  background: var(--white);
+}
+
+.logos img {
+  position: absolute;
+  inset: 0.75rem;
+  width: calc(100% - 1.5rem);
+  height: calc(100% - 1.5rem);
+  object-fit: contain;
+}
+
+/* white-on-transparent logos are turned black so they show on white */
+.logo--mono {
+  filter: brightness(0);
+}
+
+.tsoxes__title {
+  margin-top: 4.5rem;
+  scroll-margin-top: var(--header-h);
+}
+
+.tsoxes__lead {
+  margin-block: 0.5rem 1.5rem;
+  color: var(--ink-soft);
+}
+
+.tsoxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1rem;
+}
+
+.tsoxes li {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--white);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.tsoxes img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.tsoxes span {
+  display: block;
+  padding: 0.5rem 0.4rem 0.6rem;
+}
+
+.tsoxes__note {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* ================= CONTACT ================= */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact h2 {
+  margin-bottom: 1.5rem;
+}
+
+.contact__details p + p {
+  margin-top: 0.75rem;
+}
+
+.contact__details a {
+  color: var(--terra-dark);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(43, 35, 32, 0.45);
+  border-radius: 0.75rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form input:focus-visible,
+.form textarea:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--terra);
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+.form .btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__message {
+  min-height: 1.5em;
+  font-weight: 500;
+}
+
+.form__message.success {
+  color: #1f6b3a;
+}
+
+.form__message.error {
+  color: #a32020;
+}
+
+/* ================= SUPPORTERS ================= */
+
+.supporters {
+  padding-block: 1rem 4rem;
+}
+
+.supporters__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+}
+
+.supporters img {
+  max-height: 4.5rem;
+  width: auto;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+  padding-block: 3.5rem;
+  background: var(--ink);
+  color: var(--sand);
+  font-size: 0.9375rem;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.footer :focus-visible {
+  outline-color: var(--cream);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.footer__brand img {
+  width: 7rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--cream);
+}
+
+.footer__heading {
+  margin-bottom: 0.9rem;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.footer li + li {
+  margin-top: 0.5rem;
+}
+
+.footer address p + p {
+  margin-top: 0.75rem;
+}

@@ -25,12 +25,12 @@
 .header__logo {
   display: block;
   flex: none;
-  width: 7rem;
+  width: 11rem;
   transition: width 0.2s;
 }
 
 .header.is-scrolled .header__logo {
-  width: 4.75rem;
+  width: 7.5rem;
 }
 
 .nav__list {
@@ -85,8 +85,30 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem 1.75rem;
+  gap: 1rem;
   margin-top: 2rem;
+}
+
+.hero__cta .btn {
+  padding-inline: 1.6rem;
+}
+
+.hero__support {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+}
+
+.hero__banners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+}
+
+.hero__banners img {
+  width: auto;
+  height: 2.75rem;
 }
 
 .hero__media {
@@ -344,6 +366,7 @@
 .card--cta {
   display: grid;
   align-content: center;
+  text-align: center;
   background: var(--terra);
   color: var(--cream);
 }
@@ -476,6 +499,8 @@
 }
 
 .tsoxes li {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 0.75rem;
   background: var(--white);
@@ -490,8 +515,12 @@
 }
 
 .tsoxes span {
-  display: block;
-  padding: 0.5rem 0.4rem 0.6rem;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 4.25rem; /* room for two lines, so every caption box is the same height */
+  padding: 0.5rem 0.4rem;
+  line-height: 1.4;
 }
 
 .tsoxes__note {
@@ -515,6 +544,12 @@
 
 .contact__details p + p {
   margin-top: 0.75rem;
+}
+
+.contact__label {
+  display: inline-block;
+  min-width: 9.5rem;
+  color: var(--ink-soft);
 }
 
 .contact__details a {
@@ -580,25 +615,6 @@
 
 .form__message.error {
   color: #a32020;
-}
-
-/* ================= SUPPORTERS ================= */
-
-.supporters {
-  padding-block: 1rem 4rem;
-}
-
-.supporters__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem 2.5rem;
-}
-
-.supporters img {
-  max-height: 4.5rem;
-  width: auto;
 }
 
 /* ================= FOOTER ================= */

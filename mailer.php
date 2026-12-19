@@ -1,17 +1,18 @@
 <?php
+// Written to run on PHP 5.6 and newer (no typed parameters, no ?? operator, no arrow functions).
 header('Content-Type: application/json; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
 
 const MAX_PER_HOUR = 5; // messages allowed per visitor IP per hour
 
-function respond(int $status, string $message): void {
+function respond($status, $message) {
     http_response_code($status);
     echo json_encode(['message' => $message], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 // Length helper that still works if the mbstring extension is missing.
-function text_length(string $s): int {
+function text_length($s) {
     return function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : strlen($s);
 }
 
@@ -21,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // The form sends JSON; refuse anything else.
-$contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+$contentType = isset($_SERVER['CONTENT_TYPE']) ? $_SERVER['CONTENT_TYPE'] : '';
 if (stripos($contentType, 'application/json') !== 0) {
     respond(400, 'Μη έγκυρο αίτημα.');
 }
@@ -29,7 +30,7 @@ if (stripos($contentType, 'application/json') !== 0) {
 // If the browser sends an Origin header, it must be this site.
 if (!empty($_SERVER['HTTP_ORIGIN'])) {
     $originHost = parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST);
-    $thisHost   = parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
+    $thisHost   = parse_url('http://' . (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : ''), PHP_URL_HOST);
     if (!$originHost || !$thisHost || strcasecmp($originHost, $thisHost) !== 0) {
         respond(403, 'Μη επιτρεπτή προέλευση αιτήματος.');
     }
@@ -60,14 +61,18 @@ if (
 }
 
 // Simple per-IP rate limit, kept in a small file in the system temp folder.
-$ip       = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$ip       = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
 $rateFile = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'vasdaris_rate_' . hash('sha256', $ip) . '.json';
 $now      = time();
 $hits     = [];
 if (is_readable($rateFile)) {
     $stored = json_decode((string) file_get_contents($rateFile), true);
     if (is_array($stored)) {
-        $hits = array_values(array_filter($stored, fn($t) => is_int($t) && $t > $now - 3600));
+        foreach ($stored as $t) {
+            if (is_int($t) && $t > $now - 3600) {
+                $hits[] = $t;
+            }
+        }
     }
 }
 if (count($hits) >= MAX_PER_HOUR) {
